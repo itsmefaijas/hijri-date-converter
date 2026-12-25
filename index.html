@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hijri Date Converter (Umm al-Qura): Gregorian ⇄ Hijri</title>
+  <meta name="description" content="Convert dates between Gregorian and Hijri (Umm al-Qura) both ways, see today's Hijri date and expected Ramadan and Eid dates. English and Arabic, offline.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Hijri Date Converter</h1><span lang="ar" dir="rtl">محوّل التاريخ الهجري</span></header>
+  <main>
+    <section class="card">
+      <h2>Today</h2>
+      <p class="big" id="todayEn"></p>
+      <p class="ar" dir="rtl" lang="ar" id="todayAr"></p>
+    </section>
+    <section class="card">
+      <h2>Gregorian → Hijri</h2>
+      <label class="field"><span>Gregorian date</span><input type="date" id="g"></label>
+      <p class="big" id="gOut"></p><p class="ar" dir="rtl" lang="ar" id="gOutAr"></p>
+    </section>
+    <section class="card">
+      <h2>Hijri → Gregorian</h2>
+      <div class="hrow">
+        <label class="field"><span>Day</span><input type="number" id="hd" min="1" max="30"></label>
+        <label class="field"><span>Month</span><select id="hm"></select></label>
+        <label class="field"><span>Year (AH)</span><input type="number" id="hy" min="1" max="1600"></label>
+      </div>
+      <p class="big" id="hOut"></p>
+    </section>
+    <section class="card">
+      <h2>Settings</h2>
+      <div class="row">
+        <label class="field"><span>Calendar</span><select id="cal"><option value="umalqura">Umm al-Qura (Saudi official)</option><option value="civil">Tabular (arithmetic)</option></select></label>
+        <label class="field"><span>Moon-sighting adjustment</span><select id="adj"><option value="-2">−2 days</option><option value="-1">−1 day</option><option value="0" selected>None</option><option value="1">+1 day</option><option value="2">+2 days</option></select></label>
+      </div>
+      <p class="muted" id="calNote">Oman and some other countries start months by local moon sighting, so the real date can be a day off. Use the adjustment to match your local calendar.</p>
+    </section>
+    <section class="card">
+      <h2>Coming up</h2>
+      <ul class="ev" id="events"></ul>
+      <p class="muted">Expected dates from the calculated calendar. Official dates are announced after the moon is sighted.</p>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/hijri-date-converter">Source on GitHub</a> · MIT</footer>
+  <script src="hijri.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

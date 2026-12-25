@@ -1,0 +1,1 @@
+{ "name": "hijri-date-converter", "version": "1.0.0", "description": "Gregorian and Hijri (Umm al-Qura) date conversion", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "hijri.js", "scripts": { "test": "node --test" } }
