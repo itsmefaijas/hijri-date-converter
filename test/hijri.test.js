@@ -42,3 +42,23 @@ test('upcoming events are sorted and in the future', () => {
   for (let i = 1; i < ev.length; i++) assert.ok(ev[i].days >= ev[i - 1].days);
   assert.ok(ev.some(e => e.en === 'First day of Ramadan'));
 });
+
+test('month grids', () => {
+  const w = H.monthGrid(2026, 2, 'g'); assert.equal(w[0][0].g.d, 1, 'Feb 2026 starts on a Sunday'); assert.deepEqual(w[2][3].h, { y: 1447, m: 9, d: 1 });
+  const r = H.monthGrid(1447, 9, 'h'); const cells = r.flat().filter(Boolean); assert.deepEqual(cells[0].g, { y: 2026, m: 2, d: 18 }); assert.ok(cells.length === 29 || cells.length === 30);
+  assert.ok(r.every(wk => wk.length === 7));
+});
+
+test('ages and gaps', () => {
+  const g = H.gregAge({ y: 1990, m: 5, d: 20 }, { y: 2026, m: 12, d: 27 }); assert.deepEqual(g, { years: 36, months: 7, days: 7 });
+  const h = H.hijriAge({ y: 1990, m: 5, d: 20 }, { y: 2026, m: 12, d: 27 }); assert.equal(h.years, 37); assert.ok(h.days >= 0 && h.days < 30 && h.months < 12);
+  assert.deepEqual(H.hijriAge({ y: 2026, m: 2, d: 18 }, { y: 2026, m: 2, d: 18 }), { years: 0, months: 0, days: 0 });
+  assert.deepEqual(H.addDays({ y: 2026, m: 12, d: 27 }, 40), { y: 2027, m: 2, d: 5 });
+});
+
+test('events across years, calendar file, formats', () => {
+  const ev = H.eventsBetween(2027, 2028); assert.ok(ev.length >= 12); assert.ok(ev.some(e => e.en === 'First day of Ramadan' && e.gregorian.y === 2027));
+  for (let i = 1; i < ev.length; i++) assert.ok(Date.UTC(ev[i].gregorian.y, ev[i].gregorian.m, ev[i].gregorian.d) >= Date.UTC(ev[i - 1].gregorian.y, ev[i - 1].gregorian.m, ev[i - 1].gregorian.d));
+  const ics = H.ics(ev.slice(0, 2)); assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2); assert.match(ics, /DTSTART;VALUE=DATE:2027\d{4}/);
+  const f = H.formats({ y: 1448, m: 7, d: 18 }); assert.equal(f.short, '18/07/1448 AH'); assert.equal(f.shortAr, '١٨/٠٧/١٤٤٨ هـ'); assert.equal(f.longAr, '١٨ رجب ١٤٤٨ هـ');
+});

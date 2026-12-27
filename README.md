@@ -8,6 +8,10 @@ Convert dates between **Gregorian and Hijri** both ways, with **Umm al-Qura** (t
 - Gregorian → Hijri and Hijri → Gregorian, with a check for months that have only 29 days
 - Moon-sighting adjustment (−2 to +2 days) for countries such as Oman that start months by local sighting
 - Expected dates for Ramadan, Eid al-Fitr, Day of Arafah, Eid al-Adha, Islamic New Year and more, with a countdown
+- Month calendar with both dates in every square, in Gregorian or Hijri months, today and holy days marked, printable
+- Age and date maths: your age in Gregorian and Hijri years, and the date N days before or after (for example 40 days)
+- Expected Ramadan, Eid and other dates for any span of years, with a one-tap .ics file for your phone calendar
+- One-tap copy of the Hijri date in five common formats, including Arabic digits
 - Uses the browser's built-in `Intl` Umm al-Qura calendar; falls back to the tabular calendar if a browser lacks it
 
 ## Library

@@ -28,6 +28,7 @@
       <h2>Gregorian → Hijri</h2>
       <label class="field"><span>Gregorian date</span><input type="date" id="g"></label>
       <p class="big" id="gOut"></p><p class="ar" dir="rtl" lang="ar" id="gOutAr"></p>
+      <div class="chips" id="fmts"></div>
     </section>
     <section class="card">
       <h2>Hijri → Gregorian</h2>
@@ -37,6 +38,27 @@
         <label class="field"><span>Year (AH)</span><input type="number" id="hy" min="1" max="1600"></label>
       </div>
       <p class="big" id="hOut"></p>
+    </section>
+    <section class="card">
+      <div class="calhead"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="calTitle"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
+      <div class="seg"><label><input type="radio" name="kind" value="g" checked> Gregorian month</label><label><input type="radio" name="kind" value="h"> Hijri month</label></div>
+      <table class="grid"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="gridBody"></tbody></table>
+      <button type="button" id="printCal">Print this month</button>
+    </section>
+    <section class="card">
+      <h2>Age and date maths</h2>
+      <div class="row">
+        <label class="field"><span>Date of birth (or any start date)</span><input type="date" id="dob"></label>
+        <label class="field"><span>Add days</span><input type="number" id="plus" value="40"></label>
+      </div>
+      <p id="ageOut"></p>
+      <p id="plusOut"></p>
+    </section>
+    <section class="card">
+      <h2>Expected dates by year</h2>
+      <div class="row"><label class="field"><span>From</span><select id="y1"></select></label><label class="field"><span>To</span><select id="y2"></select></label></div>
+      <div style="overflow-x:auto"><table class="list"><tbody id="yearList"></tbody></table></div>
+      <button type="button" id="icsBtn">Add these to my calendar (.ics)</button>
     </section>
     <section class="card">
       <h2>Settings</h2>
