@@ -32,4 +32,4 @@ Tests include known Umm al-Qura dates and a round trip of every day in 2026–20
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
